@@ -1,14 +1,14 @@
 // ====== EDIT FILE INI SAJA untuk mengganti data toko & menu ======
 window.TOKO = {
-  nama: "Warung Makan Bu Sari",
+  nama: "Warung Makan Fiqri Kalcer",
   tagline: "Masakan rumahan, hangat & halal",
-  alamat: "Jl. Melati No. 12, Kebayoran Baru, Jakarta Selatan 12120",
-  telepon: "081234567890",          // nomor penjual (format lokal)
-  whatsapp: "6281234567890",        // nomor WhatsApp format internasional tanpa + / spasi
+  alamat: "Jl. Balimatraman, Manggarai Selatan 12860",
+  telepon: "0881024906829",          // nomor penjual (format lokal)
+  whatsapp: "62881024906829",        // nomor WhatsApp format internasional tanpa + / spasi
   jam: "Setiap hari, 08.00 – 21.00 WIB",
   peta: "https://www.google.com/maps/search/?api=1&query=Jl.+Melati+No.+12+Kebayoran+Baru+Jakarta",
-  ongkir: 8000,                     // ongkos kirim (isi 0 jika gratis)
-  gratisOngkirMin: 100000           // gratis ongkir jika belanja ≥ nilai ini (0 = nonaktif)
+  ongkir: 000,                     // ongkos kirim (isi 0 jika gratis)
+  gratisOngkirMin: 00000           // gratis ongkir jika belanja ≥ nilai ini (0 = nonaktif)
 };
 
 window.MENU = [
