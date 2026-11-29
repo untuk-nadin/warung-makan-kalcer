@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // GANTI dengan email admin yang Anda daftarkan di Firebase Authentication
+    function admin(){ return request.auth != null && request.auth.token.email == 'kingpinix834@gmail.com'; }
+
+    match /orders/{id} {
+      allow create: if request.resource.data.keys().hasAll(['nama','hp','items','total','status'])
+                    && request.resource.data.status == 'baru'
+                    && request.resource.data.total is number
+                    && request.resource.data.items.size() <= 50;
+      allow read, update, delete: if admin();
+    }
+    match /chats/{id} {
+      allow get: if true;
+      allow list, delete: if admin();
+      allow create, update: if true;
+      match /msgs/{m} {
+        allow read: if true;
+        allow create: if request.resource.data.from == 'cust' || admin();
+        allow update, delete: if admin();
+      }
+    }
+  }
+}

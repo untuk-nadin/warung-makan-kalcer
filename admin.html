@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel Admin</title>
+<link rel="stylesheet" href="style.css">
+<style>
+[hidden]{display:none!important}
+body{padding:calc(14px + env(safe-area-inset-top,0px)) 0 40px}
+.box{max-width:380px;margin:12vh auto;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:22px;display:grid;gap:10px}
+.box input,.sel,.bar input,.rf input{padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:1rem inherit}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 10px}
+.bar h1{margin:0;font-size:1.3rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
+.err{color:#dc2626;font-size:.85rem;margin:0}
+.ol{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.oc{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;display:grid;gap:6px;font-size:.92rem}
+.oc .h{display:flex;justify-content:space-between;gap:8px}
+.oc small{color:var(--mut)}
+.st{padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700;color:#fff;background:#64748b}
+.st.baru{background:#dc2626}.st.diproses{background:#d97706}.st.dikirim{background:#2563eb}.st.selesai{background:#16a34a}
+.oc .a{display:flex;gap:6px;flex-wrap:wrap}
+.mini{padding:6px 12px;font-size:.82rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.sc{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.sc span{font-size:.8rem;color:var(--mut)}.sc b{display:block;font-size:1.25rem;color:var(--pri)}
+.chart{display:flex;align-items:flex-end;gap:2px;height:150px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 8px 4px;overflow-x:auto}
+.chart div{flex:1;min-width:8px;background:var(--pri);border-radius:3px 3px 0 0;position:relative}
+.axis{display:flex;gap:2px;padding:2px 8px;font-size:.62rem;color:var(--mut)}.axis span{flex:1;min-width:8px;text-align:center}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:.9rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left}td.r,th.r{text-align:right}
+.rf{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cw{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:10px;height:min(520px,70vh)}
+@media(max-width:640px){.cw{grid-template-columns:1fr;height:auto}}
+.cl{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:auto;max-height:70vh}
+.ci{padding:10px 12px;border-bottom:1px solid var(--bd);cursor:pointer;display:grid;gap:2px}.ci.on{background:var(--bg)}
+.ci small{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci.un b::after{content:" ●";color:#dc2626}
+.cp{background:var(--card);border:1px solid var(--bd);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;min-height:320px}
+.cp .chm{flex:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <form id="login" class="box">
+    <h2 style="margin:0">Masuk Admin</h2>
+    <input id="em" type="email" placeholder="Email admin" required autocomplete="username">
+    <input id="pw" type="password" placeholder="Kata sandi" required autocomplete="current-password">
+    <p id="err" class="err"></p>
+    <button class="btn big">Masuk</button>
+  </form>
+
+  <div id="panel" hidden>
+    <div class="bar"><h1>🍽️ Panel Admin</h1><button id="out" class="btn mini">Keluar</button></div>
+    <nav class="tabs">
+      <button class="cat on" data-t="ord">Pesanan <span id="nb"></span></button>
+      <button class="cat" data-t="rek">Rekap Bulanan</button>
+      <button class="cat" data-t="cht">Live Chat <span id="cb"></span></button>
+    </nav>
+
+    <section id="ord">
+      <div class="bar"><select id="fs" class="sel"><option value="">Semua status</option><option>baru</option><option>diproses</option><option>dikirim</option><option>selesai</option><option>batal</option></select></div>
+      <div id="ol" class="ol"></div>
+    </section>
+
+    <section id="rek" hidden>
+      <div class="rf"><input id="bln" type="month"><button id="dl" class="btn mini">⬇ Unduh CSV</button></div>
+      <div id="stats" class="stats"></div>
+      <h3>Penjualan per hari (pesanan selesai)</h3>
+      <div id="chart" class="chart"></div><div id="axis" class="axis"></div>
+      <h3>Menu terlaris</h3>
+      <div style="overflow-x:auto"><table><thead><tr><th>Menu</th><th class="r">Terjual</th><th class="r">Omzet</th></tr></thead><tbody id="top"></tbody></table></div>
+    </section>
+
+    <section id="cht" hidden>
+      <div class="cw">
+        <div id="cl" class="cl"></div>
+        <div class="cp"><div class="chh" id="ct">Pilih percakapan</div><div id="cm" class="chm"></div>
+          <form id="cf" class="chf"><input id="ci" placeholder="Balas pesan…" autocomplete="off" required><button>Kirim</button></form></div>
+      </div>
+    </section>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="fb.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,14 +1,14 @@
 // ====== EDIT FILE INI SAJA untuk mengganti data toko & menu ======
 window.TOKO = {
-  nama: "Warung makan fiqri",
+  nama: "Warung Makan Bu Sari",
   tagline: "Masakan rumahan, hangat & halal",
-  alamat: "Jl. Balimatraman Rt 005/008 Manggarai Selatan Kec.Tebet",
-  telepon: "0881024906829",          // nomor penjual (format lokal)
-  whatsapp: "62881024906829",        // nomor WhatsApp format internasional tanpa + / spasi
+  alamat: "Jl. Melati No. 12, Kebayoran Baru, Jakarta Selatan 12120",
+  telepon: "081234567890",          // nomor penjual (format lokal)
+  whatsapp: "6281234567890",        // nomor WhatsApp format internasional tanpa + / spasi
   jam: "Setiap hari, 08.00 – 21.00 WIB",
-  peta: "https://www.google.com/maps/place/Jl.+KH+Abdullah+Syafei+No.3,+RT.6%2FRW.1,+Manggarai+Sel.,+Kec.+Tebet,+Kota+Jakarta+Selatan,+Daerah+Khusus+Ibukota+Jakarta+12860/@-6.2232608,106.8481789,751m/data=!3m2!1e3!4b1!4m6!3m5!1s0x2e69f38e90c76e77:0x7485d3c733ac345f!8m2!3d-6.2232608!4d106.8481789!16s%2Fg%2F11fsmsvp56?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
-  ongkir: 0,                     // ongkos kirim (isi 0 jika gratis)
-  gratisOngkirMin: 0           // gratis ongkir jika belanja ≥ nilai ini (0 = nonaktif)
+  peta: "https://www.google.com/maps/search/?api=1&query=Jl.+Melati+No.+12+Kebayoran+Baru+Jakarta",
+  ongkir: 8000,                     // ongkos kirim (isi 0 jika gratis)
+  gratisOngkirMin: 100000           // gratis ongkir jika belanja ≥ nilai ini (0 = nonaktif)
 };
 
 window.MENU = [
