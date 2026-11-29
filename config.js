@@ -3,8 +3,8 @@ window.TOKO = {
   nama: "Warung Makan Fiqri Kalcer",
   tagline: "Masakan rumahan, hangat & halal",
   alamat: "Jl. Balimatraman, Rt 005/008 Manggarai Selatan 12860",
-  telepon: "62881024906829",          // nomor penjual (format lokal)
-  whatsapp: "0881024906829",        // nomor WhatsApp format internasional tanpa + / spasi
+  telepon: "0881024906829",          // nomor penjual (format lokal)
+  whatsapp: ""6288102490682",        // nomor WhatsApp format internasional tanpa + / spasi
   jam: "Setiap hari, 08.00 – 21.00 WIB",
   peta: "https://www.google.com/maps/search/?api=1&query=Jl.+Melati+No.+12+Kebayoran+Baru+Jakarta",
   ongkir: 000,                     // ongkos kirim (isi 0 jika gratis)
