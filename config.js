@@ -1,6 +1,6 @@
 // ====== EDIT FILE INI SAJA untuk mengganti data toko & menu ======
 window.TOKO = {
-  nama: "Warung Makan Bu Sari",
+  nama: "Warung Makan Fiqri Kalcer",
   tagline: "Masakan rumahan, hangat & halal",
   alamat: "Jl. Balimatraman, Rt 005/008 Manggarai Selatan 12860",
   telepon: "62881024906829",          // nomor penjual (format lokal)
