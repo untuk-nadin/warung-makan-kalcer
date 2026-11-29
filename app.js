@@ -59,6 +59,7 @@ $('form').onsubmit=e=>{
   t+=`Nama: ${$('nm').value}\nNo. HP: ${$('hp').value}\n`;
   t+=ambil?`Metode: Ambil di toko\n`:`Alamat antar: ${$('al').value}\n`;
   if($('ct').value.trim())t+=`Catatan: ${$('ct').value}\n`;
+  t+=`\nPantau status pesanan: ${location.origin}`;
   simpan(kode,L,sub,o,ambil);
   window.open('https://wa.me/'+T.whatsapp+'?text='+encodeURIComponent(t),'_blank');
   toast('Membuka WhatsApp…');
@@ -66,7 +67,7 @@ $('form').onsubmit=e=>{
 function simpan(kode,L,sub,o,ambil){
   if(!window.FB_OK)return;
   const d=new Date(),p=n=>String(n).padStart(2,'0'),tgl=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
-  DB.collection('orders').add({kode,nama:$('nm').value,hp:$('hp').value,metode:ambil?'ambil':'antar',alamat:ambil?'':$('al').value,catatan:$('ct').value,
+  DB.collection('orders').add({kode,chatId:localStorage.getItem('chatId')||'',nama:$('nm').value,hp:$('hp').value,metode:ambil?'ambil':'antar',alamat:ambil?'':$('al').value,catatan:$('ct').value,
     items:L.map(l=>({nama:l.m.nama,qty:l.n,harga:l.m.harga})),subtotal:sub,ongkir:o,total:sub+o,status:'baru',tgl,bulan:tgl.slice(0,7),
     jam:p(d.getHours())+':'+p(d.getMinutes()),createdAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{});
 }

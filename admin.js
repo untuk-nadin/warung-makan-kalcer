@@ -26,7 +26,7 @@ function renderOrders(){
   const f=$('fs').value,L=orders.filter(o=>!f||o.status===f);
   $('nb').textContent=orders.filter(o=>o.status==='baru').length||'';
   $('ol').innerHTML=L.length?L.map(o=>`<div class="oc"><div class="h"><b>${esc(o.kode)}</b><span class="st ${esc(o.status)}">${esc(o.status)}</span></div>
-  <small>${esc(o.tgl)} ${esc(o.jam)} · ${o.metode==='ambil'?'Ambil sendiri':'Diantar'}</small>
+  <small>${esc(o.tgl)} ${esc(o.jam)} · ${o.metode==='ambil'?'Ambil sendiri':'Diantar'}${o.chatId?' · 🔔':''}</small>
   <div><b>${esc(o.nama)}</b> · ${esc(o.hp)}</div>${o.alamat?`<div>📍 ${esc(o.alamat)}</div>`:''}
   <div>${(o.items||[]).map(i=>`${esc(i.nama)} ×${+i.qty}`).join('<br>')}</div>${o.catatan?`<small>Catatan: ${esc(o.catatan)}</small>`:''}
   <div><b>${rp(o.total)}</b></div>
@@ -35,7 +35,20 @@ function renderOrders(){
   <button class="btn mini" style="background:#64748b" data-del="${o.id}">Hapus</button></div></div>`).join(''):'<p class="small">Belum ada pesanan.</p>';
 }
 $('fs').onchange=renderOrders;
-$('ol').addEventListener('change',e=>{const id=e.target.dataset.id;if(id)DB.collection('orders').doc(id).update({status:e.target.value}).then(()=>toast('Status diperbarui')).catch(()=>toast('Gagal memperbarui'))});
+function notif(o,st){const n=o.nama,k=o.kode;
+  return {diproses:`Halo ${n}, pesanan ${k} sedang kami siapkan 👩‍🍳`,
+    dikirim:o.metode==='ambil'?`Halo ${n}, pesanan ${k} sudah siap diambil di toko ya 🛍️`:`Halo ${n}, pesanan ${k} sedang diantar ke alamat Anda 🛵`,
+    selesai:`Pesanan ${k} sudah selesai. Terima kasih sudah memesan, ${n}! 🙏`,
+    batal:`Mohon maaf ${n}, pesanan ${k} dibatalkan. Hubungi kami jika ada pertanyaan.`}[st]||null}
+$('ol').addEventListener('change',e=>{
+  const id=e.target.dataset.id;if(!id)return;const st=e.target.value,o=orders.find(x=>x.id===id);
+  DB.collection('orders').doc(id).update({status:st}).then(()=>{
+    const tx=o&&o.chatId&&$('auto').checked?notif(o,st):null;
+    if(!tx)return toast('Status diperbarui'+(o&&!o.chatId?' (pelanggan tidak punya chat aktif)':''));
+    return DB.collection('chats').doc(o.chatId).collection('msgs').add({from:'admin',text:tx,auto:true,t:firebase.firestore.FieldValue.serverTimestamp()})
+      .then(()=>toast('Status diperbarui & pelanggan diberi tahu ✅'));
+  }).catch(()=>toast('Gagal memperbarui'));
+});
 $('ol').addEventListener('click',e=>{const id=e.target.dataset.del;if(id&&confirm('Hapus pesanan ini?'))DB.collection('orders').doc(id).delete()});
 
 /* ===== Rekap ===== */

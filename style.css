@@ -65,3 +65,4 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-
 .chf{display:flex;gap:6px;padding:8px;border-top:1px solid var(--bd)}
 .chf input{flex:1;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:1rem inherit;min-width:0}
 .chf button{border:0;background:var(--pri);color:#fff;border-radius:10px;padding:0 14px;font-weight:600;cursor:pointer}
+.chtoast{display:none;position:fixed;left:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:min(300px,calc(100% - 28px));background:var(--card);color:var(--tx);border:1px solid var(--bd);border-left:4px solid var(--wa);border-radius:12px;padding:10px 14px;font-size:.9rem;box-shadow:0 8px 28px #0005;z-index:7;cursor:pointer}
