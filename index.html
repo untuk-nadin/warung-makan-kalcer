@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c2410c">
+<title>Pesan Makanan Online</title>
+<meta name="description" content="Pesan makanan langsung dari penjual, kirim pesanan via WhatsApp.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1 id="nama"></h1>
+    <p id="tagline" class="tag"></p>
+    <ul class="info">
+      <li>📍 <span id="alamat"></span></li>
+      <li>🕒 <span id="jam"></span></li>
+      <li>📞 <span id="telp"></span></li>
+    </ul>
+    <div class="actions">
+      <a id="btnCall" class="btn light">📞 Telepon Penjual</a>
+      <a id="btnWa" class="btn wa" target="_blank" rel="noopener">💬 Chat WhatsApp</a>
+      <a id="btnMap" class="btn light" target="_blank" rel="noopener">🗺️ Lihat Lokasi</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tools">
+    <input id="cari" type="search" placeholder="Cari menu…" aria-label="Cari menu">
+    <div id="kat" class="cats"></div>
+  </div>
+  <section id="grid" class="grid" aria-live="polite"></section>
+</main>
+
+<footer class="wrap foot">© <span id="yr"></span> <span id="fn"></span> · Pesanan dikirim lewat WhatsApp</footer>
+
+<button id="fab" class="fab" aria-label="Buka keranjang">🛒 <span id="fabQty">0</span> · <b id="fabTot">Rp0</b></button>
+
+<aside id="drawer" class="drawer" aria-hidden="true">
+  <div class="dhead"><h2>Pesanan Anda</h2><button id="close" aria-label="Tutup">✕</button></div>
+  <div id="items" class="items"></div>
+  <form id="form" class="form" autocomplete="on">
+    <div class="sum">
+      <div><span>Subtotal</span><b id="sub"></b></div>
+      <div><span>Ongkir</span><b id="ong"></b></div>
+      <div class="tot"><span>Total</span><b id="tot"></b></div>
+    </div>
+    <label>Metode
+      <select id="metode"><option value="antar">Diantar ke alamat</option><option value="ambil">Ambil sendiri di toko</option></select>
+    </label>
+    <label>Nama <input id="nm" required placeholder="Nama Anda"></label>
+    <label>No. HP/WhatsApp <input id="hp" required inputmode="tel" placeholder="08xxxxxxxxxx"></label>
+    <label id="lAlamat">Alamat pengantaran <textarea id="al" rows="2" required placeholder="Jalan, nomor, RT/RW, patokan"></textarea></label>
+    <label>Catatan (opsional) <input id="ct" placeholder="Contoh: tidak pedas"></label>
+    <button class="btn wa big" type="submit">Kirim Pesanan via WhatsApp</button>
+    <p class="small">Anda akan diarahkan ke WhatsApp penjual dengan rincian pesanan terisi otomatis.</p>
+  </form>
+</aside>
+<div id="scrim" class="scrim"></div>
+<div id="toast" class="toast"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
